@@ -38,6 +38,8 @@ export function SettingsClient() {
     setHydrated(true);
   }, []);
 
+  const currentTheme = hydrated ? theme : undefined;
+
   function update<K extends keyof UserPreferences>(key: K, value: UserPreferences[K]) {
     // Re-read before writing: the plate-fallback card below keeps its own
     // copy of the prefs, so spreading this component's state could resurrect
@@ -69,21 +71,21 @@ export function SettingsClient() {
         <CardContent>
           <div className="flex flex-wrap gap-2">
             <ThemeChoice
-              current={theme}
+              current={currentTheme}
               value="dark"
               icon={<Moon className="size-4" />}
               label={common('theme.dark')}
               onClick={() => setTheme('dark')}
             />
             <ThemeChoice
-              current={theme}
+              current={currentTheme}
               value="light"
               icon={<Sun className="size-4" />}
               label={common('theme.light')}
               onClick={() => setTheme('light')}
             />
             <ThemeChoice
-              current={theme}
+              current={currentTheme}
               value="system"
               icon={<Monitor className="size-4" />}
               label={common('theme.system')}
@@ -159,6 +161,7 @@ function ThemeChoice({
     <Button
       type="button"
       variant={active ? 'default' : 'outline'}
+      aria-pressed={active}
       onClick={onClick}
       className="min-h-tap"
     >
