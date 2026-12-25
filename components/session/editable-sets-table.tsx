@@ -643,7 +643,7 @@ export function EditableSetsTable({
           >
             <span>#</span>
             <span>{unit}</span>
-            <span>{locale === 'zh-CN' ? inputT('reps') : 'REPS'}</span>
+            <span>{locale === 'zh-CN' || locale === 'ja' ? inputT('reps') : 'REPS'}</span>
             <span data-testid="effort-header">{effortScale}</span>
             {metrics.map((metric) => (
               <span key={metric} data-testid={`set-metric-header-${metric}`}>
@@ -694,7 +694,7 @@ export function EditableSetsTable({
                 key={set.localId}
                 data-testid={amend ? `amend-set-row-${set.setNumber}` : undefined}
                 className={`grid ${gridColumns} items-center gap-1 border-b border-border px-2 py-2 text-center text-sm tabular-nums${
-                  amend && set.isWarmup ? ' text-muted-foreground' : ''
+                  amend && set.isWarmup ? 'text-muted-foreground' : ''
                 }`}
               >
                 <span className="text-muted-foreground">{set.setNumber}</span>

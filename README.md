@@ -40,6 +40,14 @@ subscription.
 </tr>
 </table>
 
+## 日本語表示
+
+ログイン画面または設定画面の言語切り替えで「日本語」を選択できます。
+
+手元で起動する場合は、`git clone https://github.com/jyup-escape/gymcoach.git` でフォークを取得し、
+[開発環境の手順](#development-setup)の手順2から進めてください。
+翻訳範囲と更新方法は[日本語表示仕様](docs/japanese-localization.md)に記載しています。
+
 ## Why GymCoach
 
 Looking for a self-hosted alternative to Strong, Hevy or Fitbod? GymCoach is a
